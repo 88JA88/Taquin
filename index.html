@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173042" />
+    <meta name="description" content="Jeu de taquin configurable" />
+    <title>Taquin — jeu de grille</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Taquin, nouvelle partie">
+          <span class="brand-mark" aria-hidden="true">▦</span>
+          <span>Taquin</span>
+        </a>
+        <button class="new-game top-action" id="newGameTop" type="button">↻ Nouvelle grille</button>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow">Jeu de réflexion</p>
+        <p class="intro" id="pageTitle">Choisissez la taille de votre plateau, puis faites glisser un nombre ou plusieurs nombres vers la case vide sur leur ligne ou leur colonne. Le but est d’organiser les nombres par ordre croissant.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Jeu de taquin">
+        <aside class="settings-card">
+          <div class="card-title-row"><h2>Réglages</h2><span class="dot" aria-hidden="true"></span></div>
+          <div class="control-group">
+            <label for="rows">Lignes</label>
+            <div class="stepper">
+              <button type="button" class="step" data-target="rows" data-delta="-1" aria-label="Diminuer le nombre de lignes">−</button>
+              <input id="rows" type="number" min="2" max="10" value="4" inputmode="numeric" />
+              <button type="button" class="step" data-target="rows" data-delta="1" aria-label="Augmenter le nombre de lignes">+</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <label for="cols">Colonnes</label>
+            <div class="stepper">
+              <button type="button" class="step" data-target="cols" data-delta="-1" aria-label="Diminuer le nombre de colonnes">−</button>
+              <input id="cols" type="number" min="2" max="10" value="4" inputmode="numeric" />
+              <button type="button" class="step" data-target="cols" data-delta="1" aria-label="Augmenter le nombre de colonnes">+</button>
+            </div>
+          </div>
+          <button class="new-game full-action" id="newGame" type="button">Créer une nouvelle grille <span>→</span></button>
+          <p class="grid-summary" id="gridSummary">4 × 4 &nbsp;·&nbsp; 15 nombres à placer</p>
+        </aside>
+
+        <section class="board-area">
+          <div class="board-heading">
+            <div><p class="eyebrow">Plateau actuel</p><h2 id="boardSize">4 × 4</h2></div>
+            <div class="move-counter"><span id="moves">0</span><small>mouvement<span id="plural">s</span></small></div>
+          </div>
+          <div id="board" class="board" role="grid" aria-label="Grille de jeu"></div>
+          <p class="board-hint" id="hint" aria-live="polite">Poussez un nombre vers la case vide : toute la rangée avance.</p>
+        </section>
+      </section>
+
+    </main>
+    <footer>Taquin <span>·</span> Jeu de nombres configurable</footer>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js"));
+      }
+    </script>
+  </body>
+</html>
